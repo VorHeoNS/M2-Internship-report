@@ -13,6 +13,8 @@ sorting=ynt
 \usepackage[T2A]{fontenc} 
 \usepackage[utf8]{inputenc} 
 \usepackage[english, russian, french]{babel}
+\usepackage[a4paper, total={6in, 8in}]{geometry}
+
 
 \addbibresource{bibliography.bib}
 
@@ -105,5 +107,8 @@ x & \longmapsto & #4
 \nocite{*}
 \maketitle
 \tableofcontents
+\input{chapters/LieGroup.tex}
+\input{chapters/NavierStokes.tex}
+\input{chapters/WeakSolution.tex}
 \printbibliography
 \end{document}

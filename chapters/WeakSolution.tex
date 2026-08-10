@@ -1,0 +1,352 @@
+\section{Construction des solutions faibles globales}
+\subsection{Recherche des solutions \mild pour les equations approchées}
+
+
+Nous allons chercher les solutions de l'équation \eqref{NSBdV} dans l'espace de resolution $E = L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ avec la donnée initiale $\vu_0 \in X = L^2(\GG)$ pour la formule \eqref{BdVDuhamel}.  pour cela on doit établir les inégalités suivantes
+
+\begin{equation}
+    \|  \varphi_\varepsilon * \vu_0  * \mfg_{\varepsilon t} \|_E  \leq C \|u_0\|_X
+\end{equation}
+
+\begin{equation}
+    \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_E \leq C \|\vueps\|_E
+\end{equation}
+
+\begin{equation}
+    \left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_E \leq C \|\vueps\|_E \|\vueps\|_E
+\end{equation}
+
+\subsubsection{Inegalité pour donnée initiale}
+
+On va commencer par l'éstimation dans l'espace $L^\infty_t ([0, T], L^2_x)$
+
+$$
+ \| \varphi_\varepsilon * \vu_0 * \mfg_{\varepsilon t} \|_{L^2} \leq \comment{Inégalité de Young} \leq\| \varphi_\varepsilon * \vu_0 \|_2 \| \mfg_{\varepsilon t} \|_1 \leq 
+$$
+
+$$
+\leq \comment{inégalité de Young} \leq \|\varphi_\varepsilon \|_1 \| \vu_0 \|_2 \| \mfg_{\varepsilon t} \|_1
+$$
+Regardons maintenant l'éstimation de $\|\mfg_{\varepsilon t} \|_1 $ avec \eqref{eq:mfgtrilap}
+$$
+\|\mfg_{\varepsilon t} \|_1 = 1 
+$$
+
+De plus:
+
+$$
+\| \varphi_\varepsilon \|_1 = 1 
+$$
+
+Alors on obtient bien l'éstimation dans l'espaces $L^\infty_t L^2_x$
+$$
+ \| \varphi_\varepsilon * \vu_0 * \mfg_{\varepsilon t} \|_{L^2}  \leq \|\vu_0\|_{2}
+$$
+
+$$
+ \| \varphi_\varepsilon * \vu_0 * \mfg_{\varepsilon t} \|_{\LILD}  \leq \|\vu_0\|_{L^2}
+$$
+
+Maintenant on continue pour l'éspace $L^2 \dot{H}^1$ 
+$$
+\|\varphi_\varepsilon * \vu_0 * \mfg_{\varepsilon t} \|_{\dot{H}^1} = \left\| \vnX ( \varphi_\varepsilon * \vu_0  *\mfg_{\varepsilon t}) \right\|_{L^2} = 
+$$
+Par la propriétés \eqref{eq:mfgtrilap}
+$$
+\left\|   \varphi_\varepsilon * \vu_0 * \vnX \mfg_{\varepsilon t} \right\|_{L^2}  \leq 
+$$
+
+On utilise l'inegalités de Young pour separer les termes:
+$$
+\leq \left\| \varphi_\varepsilon * \vu_0 \right\|_2  \left\| \vnX \mfg_{\varepsilon t} \right\|_{1}  \leq 
+$$
+Pour le premier terme on on reutilize Young et pour le deuxieme on utilize \eqref{eq:mfgtrilap}: 
+
+$$
+\leq \left\| \varphi_\varepsilon \right\|_1 \left\| \vu_0 \right\|_2  \left\| \vnX \mfg_{\varepsilon t} \right\|_{1}  \leq C \left\| \varphi_\varepsilon \right\|_1 \left\| \vu_0 \right\|_2  (\varepsilon t)^{-1/6}
+$$
+
+Donc par le fait que $\|\varphi_\varepsilon\|_1 = 1$, nous obtenons 
+
+$$
+ \|  \varphi_\varepsilon * \vu_0  * \mfg_{\varepsilon t} \|_{\LDHD}  \leq C \|u_0\|_{L^2} \varepsilon^{-1/6} T^{1/3}
+$$
+
+Donc on a bien:
+
+$$
+    \|  \varphi_\varepsilon * \vu_0  * \mfg_t \|_E  \leq C(1 + \varepsilon^{-1/6} T^{1/3}) \|u_0\|_X
+$$
+
+\subsubsection{Inegalité pour de terme lineaire}
+Maintenant on continue notre travaille pour l'Inegalité 
+$$
+    \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_E \leq C \|\vueps\|_E
+$$
+
+Nous allons regarder encore les deux parties:
+Pour l'espace $L^\infty([0, T], L^2(\GG))$
+$$
+ \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2} \leq \int_0^t \left\|\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2}
+$$
+
+On continue à regarder le terme sous intègrale
+
+$$
+\left\|\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2} = \left\|\JCC\vueps * \tilde\PP (\mfg_{\varepsilon (t-s)})\right\|_{L^2} \leq \left\|\vueps * \JCC_{\bfY} \tilde\PP (\mfg_{\varepsilon (t-s)})\right\|_{L^2} 
+$$
+    
+$$ 
+\leq \comment{Inegalité de Young} \leq   \left\|\vueps \right\|_{L^2} \left\|\JCC_{\bfY} \tilde\PP (\mfg_{\varepsilon (t-s)}) \right\|_{L^1} \leq
+$$
+
+$$
+\leq\left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{-N/6} \left\| \JCC_{\bfY}\tilde\PP\left(\mfg_{1}((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1}\leq
+$$
+Nous allons utiliser l'homogeneité de projecteur de Leray et de laplacien \eqref{eq:homo}
+$$
+\leq\left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{-N/6} \left\| \JCC_{\bfY}\left[\tilde\PP \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right\|_{L^1}\leq
+$$
+
+$$
+\leq\left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{-N/6 - 2/6} \left\| \left[\JCC_{\bfY}\tilde\PP \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right\|_{L^1}\leq
+$$
+
+Par \eqref{eq:homosob}, nous avons enfin
+
+
+$$
+\leq\left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{- 2/6} \left\| \JCC_{\bfY}\tilde\PP \mfg_{1}\right\|_{L^1}
+$$
+
+
+
+La fonction $\mfg_{1}$ etant dans $S(\GG)$, alors $\JCC_{\bfY}\tilde\PP \mfg_{1} \in S(\GG)$, donc 
+$$
+ \left\|\left[\JCC_{\bfY}\tilde\PP \mfg_{1}\right]\right\|_{L^1} \leq C
+$$
+
+nous obtenons l'estimation
+
+$$
+\left\|\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2}  \leq C \left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{- 2/6} 
+$$
+
+Enfin nous obtenons 
+
+$$
+ \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2} \leq \int_0^t \left\|\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2}
+$$
+
+$$
+\leq C \int_0^t \left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{- 2/6} ds \leq C \left\|\vueps \right\|_{\LILD} \int_0^t (\varepsilon (t-s))^{- 2/6} ds
+$$
+
+$$
+\leq  C \left\|\vueps \right\|_{\LILD} \varepsilon^{-1/3} t^{2/3}
+$$
+Alors on obtient bien:
+
+
+$$
+ \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{\LILD} \leq C \left\|\vueps \right\|_{\LILD} \varepsilon^{-1/3} T^{2/3}
+$$
+
+Maintenant on va regarder l'inégalité dans l'espace $\LDHD$
+
+$$
+ \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{\HD^1} \leq \int_0^t \left\|\JCC^{1/2}[\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}]\right\|_{L^2} 
+$$
+On regarde l'expression sous integral:
+
+$$
+ \left\|\JCC^{1/2}[\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}]\right\|_{L^2} =  \left\|\PP(\JCC\vueps) * (\JCC^{1/2}\mfg_{\varepsilon (t-s)})\right\|_{L^2} =
+$$
+
+$$
+= \left\|\vueps * \JCC_{\bfY}\tilde\PP(\JCC^{1/2}\mfg_{\varepsilon (t-s)})\right\|_{L^2}  \leq \comment{Inegalité de Young} \leq 
+$$
+
+$$
+\leq\left\|\vueps \right\|_{L^2} \left\| \JCC_{\bfY}\tilde\PP(\JCC^{1/2}\mfg_{\varepsilon (t-s)})\right\|_{L^1}\leq
+$$
+
+Ici on va utiliser les formules d'homogèneité \eqref{eq:homo} et \eqref{eq:mfgthomo}
+
+$$
+\leq\left\|\vueps \right\|_{L^2}\left\| \JCC_{\bfY}\tilde\PP\left(\JCC^{1/2} \mfg_{1}((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1}\leq
+$$ 
+$$
+\leq \left\|\vueps\right\|_{L^2} (\varepsilon (t-s))^{-N/6} \left\| \JCC_{\bfY}\tilde\PP\left(\JCC^{1/2} \mfg_{1}((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1} = 
+$$
+
+$$
+\leq \left\|\vueps\right\|_{L^2}  (\varepsilon (t-s))^{-N/6 - 1/6 }  \left\| \JCC_{\bfY}\tilde\PP\left(\left[\JCC^{1/2} \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1} ds \leq
+$$
+
+Pareil pour le projecteur de Leray(homogeneité 0): 
+$$
+\leq \left\|\vueps\right\|_{L^2}  (\varepsilon (t-s))^{-N/6 - 1/6 }  \left\| \JCC_{\bfY}\left(\left[\tilde\PP\JCC^{1/2} \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1} \leq
+$$
+$$
+\leq \left\|\vueps\right\|_{L^2} (\varepsilon (t-s))^{-N/6 - 1/6 - 2/6}  \left\|\left[\JCC_{\bfY}\tilde\PP\JCC^{1/2} \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right\|_{L^1}  \leq
+$$
+
+Par \eqref{eq:homosob}:
+
+$$\leq \left\|\vueps\right\|_{L^2} (\varepsilon (t-s))^{ -1/2}  \left\|\left[\JCC_{\bfY}\tilde\PP\JCC^{1/2} \mfg_{1}\right]\right\|_{L^1}  \leq$$
+
+La fonction $\mfg_{1}$ etant dans $S(\GG)$, alors $\JCC_{\bfY}\tilde\PP\JCC^{r/2} \mfg_{1} \in S(\GG)$, donc 
+$$
+ \left\|\left[\JCC_{\bfY}\tilde\PP\JCC^{r/2} \mfg_{1}\right]\right\|_{L^1} \leq C
+$$
+
+Donc,
+
+$$\leq C \left\|\vueps\right\|_{L^2} (\varepsilon (t-s))^{ -1/2}  $$
+
+On revient à l'integration 
+
+$$
+\left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{\HD^1} \leq C \int_0^t  \left\|\vueps\right\|_{L^2} (\varepsilon (t-s))^{ -1/2} ds
+$$
+
+$$
+\leq C \left\|\vueps\right\|_{\LILD} \int_0^t (\varepsilon (t-s))^{ -1/2} ds =  C \left\|\vueps\right\|_{\LILD} \varepsilon^{-1/2}\ t^{1/2}
+$$
+
+Qui est $L^2$ integrable pa rapport à t, donc on a:
+
+
+$$
+    \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon(t-s)}\right\|_{\LDHD} \leq C \varepsilon^{-1/2} T \|\vueps\|_E
+$$
+
+D'où nour obtenons:
+
+$$
+    \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_E \leq C \left( \varepsilon^{-1/3} T^{2/3} +  \varepsilon^{-1/2} T  \right) \|\vueps\|_E
+$$
+
+\subsubsection{Inegalité pour de terme non-lineaire}
+Maintenant on va établir l'estimation pour le terma non-lineaire
+\begin{equation*}
+    \left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_E \leq C \|\vueps\|_E \|\vueps\|_E
+\end{equation*}
+
+$$
+\left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_{L^2} \leq  \int_0^t \left\| \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_{L^2}
+$$
+
+On passe par regarder la version sous integrale
+$$
+\left\| \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_{L^2} = \left\| ((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \tilde\PP \mfg_{\varepsilon (t-s)} \right\|_{L^2} = 
+$$
+
+$$
+= \left\| \divX(\vueps \otimes \varphi_\varepsilon * \vueps) * \tilde\PP \mfg_{\varepsilon (t-s)} \right\|_{L^2} 
+$$
+
+\begin{remark}
+    Le passage de $\divX$ à droite doit être fait de la façon:
+
+    $$
+    (\divX \vf) * h_t = \sum_{i=1}^{k} (X_i f_i) * h_t = \sum_{i=1}^{k}  f_i * Y_i h_t 
+    $$
+
+    mais dans notre cas, nous ne nous interessons que sur la valeur de la norme, et on a bien  
+    $$
+    \|(\divX \vf) * h_t\| \simeq \|\vf *  \vnY h_t\|
+    $$
+    où convolution est prise composante par composante.
+\end{remark}
+
+$$
+= \left\| (\vueps \otimes (\varphi_\varepsilon * \vueps)) * \vnY\tilde\PP \mfg_{\varepsilon (t-s)} \right\|_{L^2} \leq 
+$$
+On utilise l'inégalité de Young:
+
+
+$$
+= \left\| (\vueps \otimes \varphi_\varepsilon * \vueps) \right\|_{L^2} \left\| \vnY\tilde\PP \mfg_{\varepsilon (t-s)} \right\|_{L^1} \leq \left\| \vueps \right\|_{L^2} \left\| \varphi_\varepsilon * \vueps \right\|_{L^2} \left\| \vnY\tilde\PP \mfg_{\varepsilon (t-s)} \right\|_{L^1}
+$$
+\textbf{ASK CHAMORRO IF CAN DO LAST INEQUALITY}
+
+Pour le seconde terme nous possèdons de l'inégalité de Young et le fait que $\|\varphi_\varepsilon\|_{L^1} = 1$
+$$
+\left\| \vueps \right\|_{L^2} \left\| \vueps \right\|_{L^2} \left\| \vnY\tilde\PP \mfg_{\varepsilon (t-s)} \right\|_{L^1}
+$$
+
+L'estimation de noyau de la chaleur revient à faire la même remarque d'homogeneité pour avoir l'estimation suivante: 
+
+$$
+ \left\| \vnY\tilde\PP \mfg_{\varepsilon (t-s)} \right\|_{L^1} \leq C \left( \varepsilon (t-s)\right)^{-1/6}
+$$
+
+Donc on obtient 
+$$
+  \left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_{\LILD} \leq \int_0^t \|\vueps\|_{L^2} \|\vueps\|_{L^2} \left( \varepsilon(t-s)\right)^{-1/6} ds \leq
+$$
+
+$$
+\leq C \|\vueps\|_{E} \|\vueps\|_{E} \int_0^t \left( \varepsilon(t-s)\right)^{-1/6} ds \leq C  \|\vueps\|_{E} \|\vueps\|_{E} \ \varepsilon^{-1/6} \ T^{5/6}
+$$
+
+Maintenant on calcule l'estimation dans l'éspace $\LDHD$.
+$$
+ \left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_{\HD^1} =  \left\| \int_0^t \PP(\divX(\vueps \otimes (\varphi_\varepsilon * \vueps))) * \mfg_{\varepsilon (t-s)} \right\|_{\HD^1} =
+$$
+
+$$
+= \left\| \JCC^{1/2} \int_0^t \PP(\divX(\vueps \otimes (\varphi_\varepsilon * \vueps))) * \mfg_{\varepsilon (t-s)} \right\|_{L^2} \leq
+$$
+
+$$
+\leq \int_0^t\left\| \JCC^{1/2} \left[\PP(\divX(\vueps \otimes (\varphi_\varepsilon * \vueps))) * \mfg_{\varepsilon (t-s)}\right] \right\|_{L^2} ds
+$$
+
+On passe à l'éxpression sous integrale:
+$$
+\left\| \JCC^{1/2} \left[\PP(\divX(\vueps \otimes (\varphi_\varepsilon * \vueps))) * \mfg_{\varepsilon (t-s)}\right] \right\|_{L^2} \leq
+$$
+
+$$
+=\left\|  \PP(\divX(\vueps \otimes (\varphi_\varepsilon * \vueps))) * \JCC^{1/2}\mfg_{\varepsilon (t-s)} \right\|_{L^2} \leq
+$$
+
+Par equivalence de norme:
+
+$$
+\leq C  \left\|  (\vueps \otimes (\varphi_\varepsilon * \vueps)) * \vnY\tilde\PP\JCC^{1/2}\mfg_{\varepsilon (t-s)} \right\|_{L^2} \leq 
+$$
+
+On utilise l'inégalité de Young:
+
+$$
+\leq C \left\|  (\vueps \otimes (\varphi_\varepsilon * \vueps))  \right\|_{L^2} \left\| \vnY\tilde\PP\JCC^{1/2}\mfg_{\varepsilon (t-s)} \right\|_{L^1} \leq 
+$$
+
+Encore par l'homogeneité nous obtenons l'inegalité suivante:
+$$\leq C \left\|  (\vueps \otimes (\varphi_\varepsilon * \vueps))  \right\|_{L^2} \left[ \varepsilon (t-s)\right]^{-2/6} \leq C \|\vueps\|_{L^2} \|\vueps\|_{L^2} \left( \varepsilon(t-s)\right)^{-2/6} ds \leq $$ 
+On revient à l'intègrale
+$$
+\int_0^t \|\vueps\|_{L^2} \|\vueps\|_{L^2} \left( \varepsilon(t-s)\right)^{-2/6} ds \leq C \|\vueps\|_{\LILD} \|\vueps\|_{\LILD} \int_0^t \left( \varepsilon(t-s)\right)^{-2/6} ds = 
+$$
+
+$$
+= C \|\vueps\|_{\LILD} \|\vueps\|_{\LILD} \varepsilon^{-1/3} t^{2/3}
+$$
+
+Alors, nous obtenons
+$$
+\left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_{\LIHR} \leq C \|\vueps\|_{\LILD} \|\vueps\|_{\LILD} \varepsilon^{-1/3} T^{2/3}
+$$
+
+Donc on a 
+
+
+$$
+\left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_{E} \leq  C \|\vueps\|_{E} \|\vueps\|_{E} (\varepsilon^{-1/3} T^{2/3} + \varepsilon^{-1/6}  T^{5/6})
+$$
+
+Donc nous avons obtenus les resultats necessaires pour fermer l'argument de poiint fixe pour avoir les solutions \mild dans l'espace d'energie $\LILD \cap \LDHD$. 
