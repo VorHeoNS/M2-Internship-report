@@ -1,0 +1,109 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[
+backend=biber,
+sorting=ynt
+]{biblatex}
+\usepackage{parskip}
+\usepackage[T2A]{fontenc} 
+\usepackage[utf8]{inputenc} 
+\usepackage[english, russian, french]{babel}
+
+\addbibresource{bibliography.bib}
+
+\newtheorem{theorem}{Théorème}[subsection]
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Définition}
+\newtheorem{hypothesis}[theorem]{Hypothèse}
+\newtheorem{remark}[theorem]{Remarque}
+\newtheorem{corollary}[theorem]{Corollaire}
+
+\numberwithin{equation}{section}
+
+%\def\Delta{\Delta \!\!\!\!\!-}
+%\def\nabla{\nabla \!\!\!\!\!-}
+\def\vvv{\vec{\mathfrak{u}}}
+\def\mfh{\vec{\mathfrak{h}}}
+
+\def\mfg{\mathfrak{g}}
+\def\mfp{\mathfrak{p}}
+
+\def\vn{\vec{\nabla}}
+\def\vu{\vec{u}}
+\def\vU{\vec{U}}
+\def\vV{\vec{V}}
+\def\vW{\vec{W}}
+\def\vv{\vec{v}}
+\def\vb{\vec{b}}
+\def\vf{\vec{f}}
+\def\vg{\vec{g}}
+\def\vh{\vec{h}}
+\def\vF{\vec{F}}
+\def\vphi{\vec{\varphi}}
+\def\vw{\vec{w}}
+
+\def\R{\mathbb{R}^{3}}
+\def\RR{\mathbb{R}}
+\def\NN{\mathbb{N}}
+\def\PP{\mathbb{P}}
+\def\HH{\mathbb{H}}
+\def\GG{\mathbb{G}}
+
+\def\div{\textrm{div}}
+\def\supess{\textrm{sup ess}}
+\def\Volume{\textrm{Volume}}
+\def\vp{\textrm{v.p.}}
+\def\Id{\textrm{Id}}
+
+\def\bfX{\mathbf{X}}
+\def\bfL{\mathbf{L}}
+\def\lapX{\Delta_{\mathbf{X}}}
+\def\vnX{\vec{\nabla}_\mathbf{X}}
+\def\divX{\div_\mathbf{X}}
+
+\def\bfY{\mathbf{Y}}
+\def\lapY{\Delta_{\mathbf{Y}}}
+\def\vnY{\vec{\nabla}_\mathbf{Y}}
+\def\divY{\div_\mathbf{Y}}
+
+\def\vueps{\vu_{(\varepsilon)}}
+
+\def\JCC{\mathcal{J}}
+
+\def\Lp{{L^{p}}}
+
+\def\HD{\dot{H}}
+\def\LILD{L^\infty([0, T], L^2(\GG))}
+\def\LDHD{L^2([0, T], \dot{H}^1(\GG))}
+\def\LIHS{L^\infty([0, T], \dot{H}^s(\GG))}
+\def\LIHR{L^\infty([0, T], \dot{H}^r(\GG))}
+
+\newcommand{\comment}[1]{\left\langle \text{#1}\right\rangle}
+\def\mild{\textit{mild }}
+
+\title{Equation de Navier-Stokes sur les groupes de Lie stratifiés}
+\author{Heorhii Vorobiov sous la direction de Diego Chamorro}
+\date{Mai - Aôut 2026}
+
+
+\newcommand{\funcdef}[4]{
+\[
+\begin{array}{rcl}
+#1 : #2 & \longrightarrow & #3 \\
+x & \longmapsto & #4
+\end{array}
+\]
+}
+
+\begin{document}
+\nocite{*}
+\maketitle
+\tableofcontents
+\printbibliography
+\end{document}
