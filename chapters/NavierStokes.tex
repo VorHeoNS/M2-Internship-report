@@ -1,1 +1,252 @@
-\section{Equation de Navier-Stokes sur des groupes de Lie stratifiés}
+\chapter{Equation de Navier-Stokes sur des groupes de Lie stratifiés}
+
+Nous devons tout d'abord définir les types de solutions que nous souhaitons construire.
+
+Nous considérons les équations de Navier-Stokes sur $\GG$ :
+
+\begin{equation} \label{eq:NS}
+\begin{cases}
+\partial_t\vu=-\JCC \vu-(\vu \cdot \vn)\vu-\vn p, \quad \div(\vu)=0,\\[4mm]
+\vu(0,x)=\vu_0(x),\; \div(\vu_0)=0, \qquad x\in \RR^3,
+\end{cases}
+\end{equation}
+
+Avec deux inconnues : $\vu$, représentant le champ de vitesse, et $p$, la pression.
+
+Dans ce chapitre on va donner un sens aux parties de cette equation et donner les premieres propriétés.
+
+\section{Définitions et identités vectorielles}
+
+Dorenavant on va choisir un groupe de Lie stratifié $\GG$ de dimension homogène $N$ et la famille d'Hörmander $\bfX = (X_1, \dots, X_k)$. De plus on va noter les fonctions suivantes: $\varphi, \psi: \GG \rightarrow \RR$ et $\vf, \vg: \GG \rightarrow \RR^k$.
+
+\paragraph{Le gradient}
+On va le définir de manière suivante
+
+$$
+    \vnX = \left( \begin{array}{c}
+        X_1  \\
+        \vdots \\
+        X_k 
+    \end{array} \right)
+$$
+
+Pour la fonction $\varphi$ on a:
+$$
+    \vnX \varphi= \left( \begin{array}{c}
+        X_1 (\varphi) \\
+        \vdots \\
+        X_k (\varphi)
+    \end{array} \right)
+$$
+
+et nous avons $|\vnX \varphi| = \sqrt{(X_1 (\varphi))^2 + \dots + (X_k (\varphi))^2}$.
+
+Pour $\vf$ nous avons le gradient définit par
+
+
+$$
+    \vnX \otimes \vf =  \begin{pmatrix}
+        X_1 (f_1) & \dots & X_1 (f_k) \\
+        \vdots & \ddots & \vdots \\
+        X_k (f_1) & \dots & X_k (f_k)
+    \end{pmatrix} 
+$$
+
+\paragraph{Le sous-Laplacien}
+Pour la fonction vectorielle $\vf$ on définit le sous-laplacien par cordonnées:
+
+$$
+\JCC \vf = \begin{pmatrix}
+    \JCC (f_1) \\
+    \vdots \\
+    \JCC (f_k) 
+\end{pmatrix}.
+$$
+
+\paragraph{La divergence}
+Pour une fonciton vectorielle $\vf$ on a
+
+$$
+    \divX (\vf) = \sum_{i=0}^k X_i (f_i)
+$$
+
+\paragraph{Le produit tensoriel}
+Pour deux vecteurs dans $\RR^k$ nous introduissons le produit tensoriel:
+
+
+$$
+    \va \otimes \vb =  \begin{pmatrix}
+        a_1 b_1 & \dots & a_1 b_k \\
+        \vdots & \ddots & \vdots \\
+        a_k b_1 & \dots & a_k b_k
+    \end{pmatrix} .
+$$
+
+Pour $A$ la matrice associée à un tenseur nous introduissons la divergence comme
+$$
+   \divX(A) =  \begin{pmatrix}
+        X_1 (a_{11}) + \dots + X_k (a_{1k}) \\
+         \vdots \\
+        X_1 (a_{k1}) + \dots + X_k (a_{kk})
+    \end{pmatrix} 
+$$
+nous avons les propriétés suivantes:
+
+\begin{prop}
+    Soit $\vf, \vg$ sont deux fonctions vectorielles telle que $\divX(\vf) = 0$, alors
+    $$
+    (\vf\cdot\vnX )\vg = \divX (\vg \otimes \vf).
+    $$
+\end{prop}
+
+\begin{proof}
+    La preuve est facile à obtenir en faisant les calculs par cordonnées:
+    $$
+    (\vf \cdot \vnX) \vg = \begin{pmatrix}
+        \sum_{i=1}^{k} f_i \times X_i (g_1)  \\
+        \vdots  \\
+        \sum_{i=1}^{k} f_i \times X_i (g_k)  \\
+    \end{pmatrix},
+    $$
+    D'autre part:
+
+    $$
+    \vg \otimes \vf = \begin{pmatrix}
+        g_1 f_1 & \dots & g_1 f_k \\
+        & \ddots & \\
+        g_k f_1 & \dots & g_k f_k \\
+    \end{pmatrix},
+    $$
+    $$
+    \divX (\vg \otimes \vf) = \begin{pmatrix}
+        \sum_{i=1}^{k} X_i (g_1 f_i) \\
+         \vdots  \\
+        \sum_{i=1}^{k} X_i (g_k f_i) \\
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \sum_{i=1}^{k} X_i (g_1)f_i  +  g_1 X_i(f_i)  \\
+        \vdots  \\
+        \sum_{i=1}^{k} X_i (g_k)f_i  +  g_k X_i(f_i) \\
+    \end{pmatrix}
+    $$
+    $$
+     = \begin{pmatrix}
+        \sum_{i=1}^{k} X_i (g_1)f_i  +  g_1\divX(\vf)  \\
+        \vdots  \\
+        \sum_{i=1}^{k} X_i (g_k)f_i  +  g_k\divX(\vf) \\
+    \end{pmatrix}
+    = \begin{pmatrix}
+        \sum_{i=1}^{k} X_i (g_1)f_i  \\
+        \vdots  \\
+        \sum_{i=1}^{k} X_i (g_k)f_i  \\
+    \end{pmatrix}.
+    $$
+    La dernière inegalité vient de fait que $\divX (\vf) = 0$ par Hypothèse. 
+\end{proof}
+
+Maintenant on va introduire l'operateur très important de la recherche des solutions dans $\R$ - projecteur de Leray. Nous l'utilisons pour se debarasser de la pression et de regarder seulement la partie de l'equation pour $\vu$.  
+\section{Projecteur de Leray}
+
+
+On va introduir le projecteur de Leray de la même façon que dans le cas euclidean. 
+
+\begin{equation}
+    \PP(\vf) = \vf + \vnX \JCC^{-1} (\div_\bfX(\vf))
+\end{equation}
+Cet operateur consiste de la combinaison des operateurs de Riesz
+$$
+R_j = X_j \JCC^{-1/2} \qquad \text{ et } \qquad \tilde{R}_j = \JCC^{-1/2}X_j 
+$$
+\begin{lemma}\label{lem:riesz}
+    Soit $1 < p < \infty$, alors pour tout $j\leq k$ et $f \in \Lp$ on a:
+    $$
+    \|R_j(f)\|_{\Lp} \leq \|f\|_{\Lp} \qquad \|\tilde{R}_j(f)\|_{\Lp} \leq \|f\|_{\Lp}
+    $$
+\end{lemma}
+Georgios Alexopoulos dans \cite{Alexopoulos1992} ce lemme sur la classe des groupes de Lie plus generaux: Groupes de Lie à croissance polynomiale de volume dont groupes de Lie stratifiés appartiennent( p. 692, Théorème 2). 
+Au début on veut établir les propriétés de cet opérateur:
+
+\begin{prop}
+Le projecteur de Leray $\PP$  satisfait les propriétés suivantes: 
+\begin{enumerate}
+    \item $\PP$ est l'opérateur lineaire continue sur les éspaces $L^p, 1 < p < \infty$;
+    \item $\div_\bfX \circ \PP = 0$;
+    \item Si $\vu$ est telle que $\div_\bfX \vu = 0$, alors $\PP \vu = \vu$;
+    \item si $\vu = \vnX p$, alors $\PP \vu = 0$
+    \item $\PP$ est autoadjoint sur $L^2(\GG)$;
+    \item $\PP (f * g) = f * \PP(g)$
+\end{enumerate} 
+\end{prop}
+\begin{proof}
+    Pour le point 1), la linearité vient de fait que c'est la composition des operateurs lineaires et la continuité vient de continuité des transformés de Riesz $X_j \JCC^{-1/2}$ et $\JCC^{-1/2}X_j$ par le lemme \ref{lem:riesz}.
+    
+    Pour le point 2): 
+    $$\divX (\PP(\vf)) = \divX(\vf) + \divX(\vnX \JCC^{-1} (\div_\bfX(\vf))) = $$
+    On sait que $\divX (\vnX) = -\JCC$:
+    $$= \divX(\vf) - \JCC(\JCC^{-1} (\divX(\vf))) = \divX(f) -  \divX(\vf) = 0$$
+
+    
+    Pour le point 3), soit $\vf$ telle que $\divX(\vf) = 0$, alors
+    $$
+    \PP(\vf) = \vf + \vnX \JCC^{-1} (\divX(\vf)) = \comment{$\divX \vf = 0$} = \vf
+    $$
+
+    Pour le point 4), soit $\vu=\vnX p$, alors
+
+    $$
+    \PP(\vu) = \PP(\vnX p) = \vnX p + \vnX \JCC^{-1} (\divX(\vnX p)) = \vnX p + \vnX \JCC^{-1} ((-\JCC) p) = \vnX p - \vnX p = 0
+    $$
+    Pour le point $5)$, Soient $\vf, \vg \in \mathbf{L}^2(\GG)$
+
+    $$
+        \int_\GG \PP(\vf) \cdot \vg = \int_\GG \vf\cdot\vg + \int_\GG \vnX \JCC^{-1} \div_\bfX(\vf) \cdot \vg 
+        =\int_\GG \vf\cdot\vg + \int_\GG \sum_{i=1}^{k} (X_i\JCC^{-1} \div_\bfX(\vf)) \times g_i =
+        $$
+        On fait l'integration par parties:
+        $$
+            =\int_\GG \vf\cdot\vg - \int_\GG \sum_{i=1}^{k} (\JCC^{-1} \div_\bfX(\vf)) \times X_i (g_i) =
+        $$
+        $$
+        = \int_\GG \vf\cdot\vg - \int_\GG  \JCC^{-1} \div_\bfX(\vf)  \divX(\vg) = \langle \text{Lemme \ref{lem:lapx}} \rangle = $$
+        $$
+        =\int_\GG \vf\cdot\vg - \int_\GG  \div_\bfX(\vf)  \JCC^{-1} \divX(\vg) = \comment{Integration par parties} = $$
+        $$
+        \int_\GG \vf\cdot\vg + \int_\GG  \vf \cdot (\vnX \JCC^{-1} \divX(\vg))  = \int_G \vf \cdot \PP(\vg)
+    $$
+
+    Pour le point $6)$, me passage des $X_j$ est evident, est le passage de $\JCC^{-1}$ est décrit par le lemme \ref{lem:jjcconv}:
+    $$
+    \PP (\vf * \vg) = \vf * \vg + \vnX \JCC^{-1} (\divX(\vf * \vg)) = 
+    $$
+    On utilize le passage des $X_j$ par convolution:
+    $$
+    \vf * \vg + \vnX \JCC^{-1} (\vf * \divX(\vg)) = 
+    $$
+\end{proof}
+
+
+\begin{lemma}\label{lem:nonlin}
+    Soit $\varphi_\varepsilon \in S(\GG)$ l'approximation de l'unité et $\vu$ une fonction telle que $\divX(\vu) = 0$ alors 
+
+    $$\int_\GG \PP\left[ div(\vu\otimes (\varphi_\varepsilon * \vu)) \right]\cdot\vu = 0$$
+\end{lemma}
+
+\begin{proof}
+    $$
+        \int_\GG \PP\left[ div(\vu\otimes (\varphi_\varepsilon * \vu)) \right]\cdot\vu = \comment{$\PP$ est autoadjoint} = 
+        $$
+        $$
+    \int_\GG \left[ div(\vu\otimes (\varphi_\varepsilon * \vu)) \right]\cdot\PP\vu = 
+    \int_\GG \left[ div(\vu\otimes (\varphi_\varepsilon * \vu)) \right]\cdot\vu = 
+    $$
+    $$
+    \int_\GG ((\varphi_\varepsilon * \vu) \cdot \vnX) \vu \cdot \vu  = \comment{Integration par parties} =
+    $$
+    $$
+     -\int_\GG  ((\varphi_\varepsilon * \vu) \cdot \vnX) \vu \cdot \vu -  \int_\GG |\vu|^2 \divX (\varphi_\varepsilon * u) = \comment{$\divX(\vu) = 0$} =
+     $$
+     $$
+    -\int_\GG  ((\varphi_\varepsilon * \vu) \cdot \vnX) \vu \cdot \vu
+    $$
+\end{proof}
+Ce lemme va nous être utile pendant l'estimation d'énérgie de l'equation.

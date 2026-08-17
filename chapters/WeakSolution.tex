@@ -1,6 +1,216 @@
-\section{Construction des solutions faibles globales}
-\subsection{Recherche des solutions \mild pour les equations approchées}
+\chapter{Construction des solutions faibles globales}
 
+
+Dorénavant on choisi un groupe de Lie $\GG$ avec la dimension $n$ et dimension homogène $N$ une famille d'Hörmander $\bfX = (X_1, \dots, X_k)$.
+
+Avant de commencer les études de l'équation de Navier-Stokes on doit établir les lemmes et les propriétés necessaires pour continuer notre travail.
+ 
+\section{Théorie spectral}
+
+On peut définir le noyau du trilaplacien à partir de la théorie spectrale.
+
+On sait que l'on peut definir l'opérateur $\JCC$ par sa décomposition spectrale 
+\begin{theorem}
+    Soit $\GG$ un groupe de Lie stratifié et soit $\JCC$ le laplacien. Nous avons la decomposition spectrale.
+    $$
+    \JCC = \int_0^\infty \lambda dE_\lambda
+    $$
+\end{theorem}
+Preuve de l'existence de cette mesure spectrale est classique. 
+Donc, pour une fonction bornée $m$, définie sur $]0, + \infty[$, on peut définir l'opérateur par l'identité
+$$
+m(\JCC)= \int_0^\infty m (\lambda) dE_\lambda
+$$
+qui est borné sur $L^2$ et admet un noyau de convolution M:
+$$m(\JCC) (f) = f * M \ \ f\in L^2(\GG)$$
+Le lemme important pour nous est suivant
+\begin{lemma}\label{lem:spectral}
+    Soit $m$ une fonction borélienne bornée et soit $M$ le noyau de l'opérateur $m(\JCC)$. Alors pour tout $t > 0$, on construit un opérateur borné sur $L^2(\GG)$ en posant $m_t(\JCC) = m(t\JCC)$ dont le noyau associé est donné par 
+    $$
+    M_t(x) = t^{-N/2}M(t^{-1/2} x) 
+    $$  
+\end{lemma}
+
+Soit $k\in \NN$ et $m$ une fonction de classe $C^k(\RR^+)$. On définit la norme
+
+$$
+\|m\|_{(k)} = \sup_{1\leq r \leq k, \lambda \geq 0} (1 + \lambda)^k |m^{(r)}(\lambda)|
+$$
+
+Cette norme nous donne une condition necessaire pour obtenir des propriétés de l'operateur $m(\JCC)$:
+
+\begin{prop}
+    Soit $I = (i_1, \dots, i_k)$ multi-indice et $p \geq 1$. Il existe une constante $C \geq 0$ et un entier $k$ tels que pour toute fonction $m \in C^k(\RR^+)$ avec $\|m\|_{(k)} \leq \infty$, le noyau $M_t$ de l'opérateur $m(t\JCC)$, $t \geq 0$, satisfait l'estimation
+    
+   \begin{equation}
+        \left\| X^I M_t(\cdot) \right\|_p \leq C t^{-\left( \frac{N}{2p'} + \frac{d(I)}{2} \right)} \|m\|_{(k)}  \qquad t > 0
+   \end{equation}
+\end{prop}
+
+Ce resultat nous donne aussi les propriétés suivantes:
+
+\begin{corollary}
+    Pour $t \geq 0$
+    \begin{enumerate}
+        \item Soit m la restriction sur $\RR^+$ d'une fonction definie sur $S(\RR)$. Alors le noyau $M$ de l'operateur $m(\JCC)$ est dans $S(\GG)$
+        \item Soit m comme ci-dessus; si en plus elle s'annule à tous les ordres au voisinage de l'origine alors, le noyau M appartient l'éspace $S_0(\GG)$ formé des fonctions de la classe de Schwartz dont tous les moments sont nuls.
+    \end{enumerate}
+\end{corollary}
+
+\subsection{Construction du noyau de trilaplacien}
+
+Le trilaplacien se construit facilement comme le laplacien fractionnaire:
+$$
+\JCC^3(f) = \int_0^\infty \JCC^4( H_t (f)) dt 
+$$
+On veux étudier le semigroupe, généré par cet operateur avec le théorème spectral.
+
+On pose la fonction:
+
+$$
+m_t(\lambda) = e^{- t \lambda^3} = e^{- (t^{1/3} \lambda)^3}
+$$
+
+On peut obtenir le semigroupe de trilaplacien à partir de la mesure spectrale.
+
+$$
+m_t(\JCC) = \int_0^\infty m_t (\lambda) dE_\lambda
+$$
+
+et, en posant $s = t^{1/3}$ et $\bar{m_s} = e^{- (s \lambda)^3}$ par \cite{Chamorro2006}  p.62, prop 2.3.3 et lemme 2.3.1, on obtient l'existence de noyau:
+
+$$
+\bar{m}_s\JCC (f) = f * M_s     
+$$
+
+Alors, après le retour du changement de variable, nous posons
+
+$$
+ \mfg_t := M_{t^{1/3}}
+$$
+
+
+\begin{lemma}
+    Soit $\mfg_t$ le semigroupe de l'opérateur $\JCC^3$, alors on a l'estimation suivante: 
+    \begin{equation}\label{eq:mfgtrilap}
+        \left\|  X^I \mfg_t \right\|_p \leq C t^{-\left( \frac{N}{6p'} + \frac{d(I)}{6} \right)} \qquad t > 0
+    \end{equation}
+    De plus on a la homogeneité donnée par:
+    \begin{equation}\label{eq:mfgthomo}
+        \mfg_t (x) = t^{-N/6}\mfg_1(t^{-1/6} x)
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    On peut reécrire la fonction comme:
+
+    $$
+    m_t(\lambda) = e^{-\left(t^{1/3} \lambda\right)^3}
+    $$
+    On pose $s = t^{1/3}$. Donc nous avons, 
+    $$\bar{m}_s(\lambda) = e^{-\left(s \lambda\right)^3}$$
+    Et pour $\bar{m}_s (\lambda) = m(s\lambda)$ nous utilisons le lemme \ref{lem:spectral} pour avoir l'existance de noyau de semigroupe pour $\bar{m}_s (\lambda)$, que l'on appelle $M_s(x)$.
+    A partir d'ici on applique \cite{Chamorro2006} lemme 2.3.1 sur $\mfg_t := M_s$ pour retrouver la homogeneité en disant $s = t^{1/3}$.
+    $$
+    \mfg_t (x) = M_{t^{1/3}} (x) = M_s(x)= s^{-N/2}M_s(s^{-1/2} x) = t^{-N/6}M_1(t^{-1/6} x) = t^{-N/6}\mfg_1(t^{-1/6} x)
+    $$
+
+    Pour l'estimation de noyau le la chaleur nous utilisons la \cite{Chamorro2006} p. 63 prop 2.3.4. avec la même changement  $s = t^{1/3}$ et en sachant que $\|m(\lambda)\|_{(\infty)} =\| e^{-\lambda^3}\|_{(\infty)}= C$ une constante qui existe, nous obtiendrons:
+    $$
+    \left\|  X^I \mfg_{t} \right\|_p = \left\|  X^I M_s \right\|_p \leq C  s^{-\left( \frac{N}{2p'} + \frac{d(I)}{2} \right)} =
+    $$
+
+    $$
+     = C \left(t^{1/3}\right)^{-\left( \frac{N}{2p'} + \frac{d(I)}{2} \right)} = C  t^{-\left( \frac{N}{6p'} + \frac{d(I)}{6} \right)}
+    $$
+
+
+\end{proof}
+
+maintenant on veut montrer la propriété de homogeneité
+
+\begin{lemma}
+    On a $\mfg_t(x) = \mfg_t(x^{-1})$
+\end{lemma}
+\begin{proof}
+    
+\end{proof}
+
+Maintenant, on veut prouver le théorème pour le semigroupe de l'opérateur $\JCC^3$, $\mfg_t$ sous la convolution.
+\begin{lemma}\label{lem:mfgconv}
+    Pour la fonction $f$ et le noyau de la chaleur $h_t,\ t\geq 0$ nous avons les propriétés suivantes:
+    \begin{enumerate}
+        \item $$
+        \JCC (f * \mfg_t) = f * \JCC(\mfg_t) = \JCC (f) * \mfg_t  
+        $$
+        \item   
+        $$\JCC^{s/2} (f * \mfg_t) = f * \JCC^{s/2}(\mfg_t) = \JCC^{s/2} (f) * \mfg_t  
+        $$
+        \item
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    Par le fait que 
+\end{proof}
+
+
+
+
+Sur un groupe de Lie stratifié $\GG = \left(\RR^n, \cdot, \delta_\alpha\right)$ avec la dimension homogène $N$ on choisi une fonction $\varphi \in S(\GG)$ telle que $\varphi \geq 0$, $\int_\GG \varphi = 1$ et on pose $$\varphi_\varepsilon(x) = \varepsilon^{-N} \varphi(\delta_\frac{1}{\varepsilon}[x])$$.
+Alors nous avons, par \eqref{eq:homo}:
+
+$$
+\int_\GG \varphi_\varepsilon = 1.
+$$
+
+
+Pour retrouver les solutions faibles de type Leray sur les groupes de Lie stratifiés, nous allons utiliser le methode de Beir\~ao da Veiga. L'utilisation de ca methode pour le cas $\RR^n$ peut se trouver dans \cite{chamorro2025navier}. Nous allons suivre le même principe:
+
+\begin{enumerate}
+    \item Pour $\varepsilon > 0$ fixe nous allons regarder l'équation approchée: 
+    \begin{equation}\label{NSBdV} 
+    \begin{cases}
+        \partial_t \vu = \varepsilon\JCC^3 \vu - \PP(\JCC\vu) - \PP(\divX[\vu \otimes(\varphi_\varepsilon * \vu)])  \ \ \ \ \ \div(\vu) = 0 \\
+        u(0) = \varphi_\varepsilon * u_0 
+    \end{cases}
+\end{equation}
+    où $\varphi_\varepsilon \in S(\GG)$ est la mollification.  
+    \item Nous allons chercher les solutions \mild $u_{(\varepsilon)}$ de formule de Duhamel: 
+    \begin{equation}\label{BdVDuhamel}
+    u(t,x) = u_0 * \varphi_\varepsilon * \mfg_{\varepsilon t} - \int_0^t \PP(\JCC\vu) * \mfg_{\varepsilon (t-s)} - \int_0^t \PP(\divX[\vu \otimes(\varphi_\varepsilon * \vu)]) * \mfg_{\varepsilon (t-s)}
+\end{equation}
+    dans l'espace $E = L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ où $\mfg_t$ dessigne le semigroupe d'opérateur $\JCC^3$. Dorénavant nous allons l'appeler trilaplacien.
+    \item Nous allons obtenir les inegalités d'énergie qui nous permettront de prolonger les solutions $u_{(\varepsilon)}$ obtenues au temps infini.
+    \item Nous allons tendre le paramètre $\varepsilon$ vers 0 pour obtenir les solutions faibles de l'équation de Navier-Stokes.
+\end{enumerate}
+
+\begin{remark}
+    L'importance de régularisation à gauche est importante pour preserver la condition d'incompressiblité ($\divX(\varphi_\varepsilon * u_0) = \varphi_\varepsilon * \divX(u_0) = 0$ au condition $\divX(u_0) = 0$)
+\end{remark}
+
+ 
+Avant de commencer les études on doit établir les propriétés de la noyau de $\mfg_t$ qui corresponde à l'operateur de trilaplacien. Pour ça nous allons utiliser la théorie spectrale.
+
+\section{Recherche des solutions \mild pour les equations approchées}
+
+Nous allons appliquer le théorème de point fixe dans la forme suivante:
+
+\begin{theorem}
+    Soit $(E, \|\cdot\|_E)$ un espace de Banach, soit $e_0 \in E$ un élément tel que $\|e_0\|\leq \delta$ et soient $L: E \longrightarrow E$ une application lineaire et $B: E \times E \longrightarrow E$ une application bilineaire telles que l'on ait les estimations 
+    
+    \begin{equation}
+        \|L(e)\|_E \leq C_L \|e\|_E \qquad \text{ et } \qquad \|B(e,f)\|_E \leq C_B \|e\|_E  \|f\|_E, 
+    \end{equation}
+
+    pour tout $e, f \in E$ où les constantes de continuité de ces applications vérifient les relations
+    \begin{equation}
+        0 < 3 C_L < 1, \qquad 0 < C_B \delta < 1 \quad \text{et} \quad C_L + 6 C_B\delta < 1. 
+    \end{equation}
+    Alors, l'equation 
+    \begin{equation}
+        e = e_0 + L(e) - B(e, e)
+    \end{equation}
+    adment une unique solution $e \in E$ qui vérifie $\|e\|_E \leq 3 \delta.$
+\end{theorem}
 
 Nous allons chercher les solutions de l'équation \eqref{NSBdV} dans l'espace de resolution $E = L^\infty_t L^2_x \cap L^2_t \dot{H}^1_x$ avec la donnée initiale $\vu_0 \in X = L^2(\GG)$ pour la formule \eqref{BdVDuhamel}.  pour cela on doit établir les inégalités suivantes
 
@@ -16,7 +226,15 @@ Nous allons chercher les solutions de l'équation \eqref{NSBdV} dans l'espace de
     \left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_E \leq C \|\vueps\|_E \|\vueps\|_E
 \end{equation}
 
-\subsubsection{Inegalité pour donnée initiale}
+\subsection{Inegalité pour donnée initiale}
+
+\begin{lemma}
+    Pour $u_0\in L^2(\GG)$ nous avons l'inegalité suivante
+
+    $$
+    \|  \varphi_\varepsilon * \vu_0  * \mfg_t \|_{\LILD \cap \LDHD} \leq C(1 + \varepsilon^{-1/6} T^{1/3}) \|u_0\|_{L^2}
+    $$
+\end{lemma}
 
 On va commencer par l'éstimation dans l'espace $L^\infty_t ([0, T], L^2_x)$
 
@@ -27,16 +245,14 @@ $$
 $$
 \leq \comment{inégalité de Young} \leq \|\varphi_\varepsilon \|_1 \| \vu_0 \|_2 \| \mfg_{\varepsilon t} \|_1
 $$
-Regardons maintenant l'éstimation de $\|\mfg_{\varepsilon t} \|_1 $ avec \eqref{eq:mfgtrilap}
-$$
+Regardons maintenant l'éstimation de $\|\mfg_{\varepsilon t} \|_1 $ avec \eqref{eq:mfgtrilap}:
+$
 \|\mfg_{\varepsilon t} \|_1 = 1 
-$$
-
-De plus:
-
-$$
+$.
+De plus
+$
 \| \varphi_\varepsilon \|_1 = 1 
-$$
+$.
 
 Alors on obtient bien l'éstimation dans l'espaces $L^\infty_t L^2_x$
 $$
@@ -78,8 +294,8 @@ $$
     \|  \varphi_\varepsilon * \vu_0  * \mfg_t \|_E  \leq C(1 + \varepsilon^{-1/6} T^{1/3}) \|u_0\|_X
 $$
 
-\subsubsection{Inegalité pour de terme lineaire}
-Maintenant on continue notre travaille pour l'Inegalité 
+\subsection{Inegalité pour de terme lineaire}
+Maintenant on continue notre travaille pour l'inegalité 
 $$
     \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_E \leq C \|\vueps\|_E
 $$
@@ -93,58 +309,13 @@ $$
 On continue à regarder le terme sous intègrale
 
 $$
-\left\|\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2} = \left\|\JCC\vueps * \tilde\PP (\mfg_{\varepsilon (t-s)})\right\|_{L^2} \leq \left\|\vueps * \JCC_{\bfY} \tilde\PP (\mfg_{\varepsilon (t-s)})\right\|_{L^2} 
+\left\|\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2} = \sup_{\left\|\psi\right\| = 1} \left|\int_\GG (\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}) \cdot \psi dx \right|
+$$
+
+$$
+= \sup_{\left\|\psi\right\| = 1} \left|\int_\GG (\PP(\JCC\vueps)) \cdot (\psi * \mfg_{\varepsilon (t-s)}^\vee) dx \right| = 
 $$
     
-$$ 
-\leq \comment{Inegalité de Young} \leq   \left\|\vueps \right\|_{L^2} \left\|\JCC_{\bfY} \tilde\PP (\mfg_{\varepsilon (t-s)}) \right\|_{L^1} \leq
-$$
-
-$$
-\leq\left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{-N/6} \left\| \JCC_{\bfY}\tilde\PP\left(\mfg_{1}((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1}\leq
-$$
-Nous allons utiliser l'homogeneité de projecteur de Leray et de laplacien \eqref{eq:homo}
-$$
-\leq\left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{-N/6} \left\| \JCC_{\bfY}\left[\tilde\PP \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right\|_{L^1}\leq
-$$
-
-$$
-\leq\left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{-N/6 - 2/6} \left\| \left[\JCC_{\bfY}\tilde\PP \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right\|_{L^1}\leq
-$$
-
-Par \eqref{eq:homosob}, nous avons enfin
-
-
-$$
-\leq\left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{- 2/6} \left\| \JCC_{\bfY}\tilde\PP \mfg_{1}\right\|_{L^1}
-$$
-
-
-
-La fonction $\mfg_{1}$ etant dans $S(\GG)$, alors $\JCC_{\bfY}\tilde\PP \mfg_{1} \in S(\GG)$, donc 
-$$
- \left\|\left[\JCC_{\bfY}\tilde\PP \mfg_{1}\right]\right\|_{L^1} \leq C
-$$
-
-nous obtenons l'estimation
-
-$$
-\left\|\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2}  \leq C \left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{- 2/6} 
-$$
-
-Enfin nous obtenons 
-
-$$
- \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2} \leq \int_0^t \left\|\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^2}
-$$
-
-$$
-\leq C \int_0^t \left\|\vueps \right\|_{L^2} (\varepsilon (t-s))^{- 2/6} ds \leq C \left\|\vueps \right\|_{\LILD} \int_0^t (\varepsilon (t-s))^{- 2/6} ds
-$$
-
-$$
-\leq  C \left\|\vueps \right\|_{\LILD} \varepsilon^{-1/3} t^{2/3}
-$$
 Alors on obtient bien:
 
 
@@ -344,9 +515,130 @@ $$
 
 Donc on a 
 
-
 $$
 \left\| \int_0^t \PP((\varphi_\varepsilon * \vueps)\cdot \vn\vueps) * \mfg_{\varepsilon (t-s)} \right\|_{E} \leq  C \|\vueps\|_{E} \|\vueps\|_{E} (\varepsilon^{-1/3} T^{2/3} + \varepsilon^{-1/6}  T^{5/6})
 $$
 
 Donc nous avons obtenus les resultats necessaires pour fermer l'argument de poiint fixe pour avoir les solutions \mild dans l'espace d'energie $\LILD \cap \LDHD$. 
+
+
+\subsection{Regularité}
+Maintenant, pour avoir des solutions globales, on a besoin plus de régularité que l'on a en ce moment.
+
+Pour passer au prochain étape: passage à la limite quand $\varepsilon \rightarrow 0$, on doit établir plus de Regularité pour pouvoir appliquer le théorème de Reillich. 
+
+On va reprendre les pas precedents mais pour les espaces $L^\infty([0, T], \dot{H}^s(\GG))$
+
+\subsubsection{Donnée initiale}
+$$
+ \| \varphi_\varepsilon * \vu_0 * \mfg_{\varepsilon t} \|_{\dot{H}^s} =  \| \JCC^{s/2} (\varphi_\varepsilon * \vu_0 * \mfg_{\varepsilon t}) \|_{L^2} = \| \varphi_\varepsilon * \vu_0 *\JCC^{s/2}  \mfg_{\varepsilon t} \|_{L^2} \leq
+$$
+Ici on applique l'inégalité de Young:
+
+$$
+ \| \varphi_\varepsilon * \vu_0 \|_{L^2} \| \JCC^{s/2} \mfg_{\varepsilon t} \|_{L^1} \leq
+$$
+
+On reapplique l'inégalité de Young sur la premiere norme et \eqref{eq:mfgtrilap} sur la seconde.
+$$
+ \leq C\| \varphi_\varepsilon \|_{L^1} \| \vu_0 \|_{L^2}  t^{-s/6} \leq \comment{$\| \varphi_\varepsilon \|_{L^1} \|  = 1$}  \leq C  \| \vu_0 \|_{L^2}  t^{-s/6}
+$$
+
+\subsubsection{terme lineaire}
+Pour $r > 0$
+$$
+ \left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{\HD^r} \leq \int_0^t \left\|\JCC^{r/2}[\PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}]\right\|_{L^2} = 
+$$
+
+$$
+=\int_0^t \left\|[\PP(\JCC\vueps) * (\JCC^{r/2}\mfg_{\varepsilon (t-s)})]\right\|_{L^2} =\int_0^t \left\|\vueps * \JCC_{\bfY}\tilde\PP\left(\JCC^{r/2}\mfg_{\varepsilon (t-s)}\right)\right\|_{L^2} \leq
+$$
+
+$$
+ \leq \comment{inegalité de Young} \leq \int_0^t \left\|\vueps\right\|_{L^2}  \left\| \JCC_{\bfY}\tilde\PP\left(\JCC^{r/2}\mfg_{\varepsilon (t-s)}\right)\right\|_{L^1} \leq
+$$
+
+$$
+ \leq \left\|\vueps\right\|_{\LILD}\int_0^t  \left\| \JCC_{\bfY}\tilde\PP\left(\JCC^{r/2}\mfg_{\varepsilon (t-s)}\right)\right\|_{L^1} = 
+$$
+
+$$
+\leq \left\|\vueps\right\|_{\LILD}\int_0^t  \left\| \JCC_{\bfY}\tilde\PP\left(\JCC^{r/2} (\varepsilon (t-s))^{-N/6} \mfg_{1}((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1} = 
+$$
+
+Ici on va utiliser les formules d'homogèneité \eqref{eq:homo} et \textbf{FIND LINK TO HOMOGENEOUSITY LEMMAS FOR LAPLACE AND LERAY}
+
+$$
+\leq \left\|\vueps\right\|_{\LILD}\int_0^t  (\varepsilon (t-s))^{-N/6} \left\| \JCC_{\bfY}\tilde\PP\left(\JCC^{r/2} \mfg_{1}((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1} ds = 
+$$
+
+$$
+\leq \left\|\vueps\right\|_{\LILD}\int_0^t  (\varepsilon (t-s))^{-N/6 - r/6 }  \left\| \JCC_{\bfY}\tilde\PP\left(\left[\JCC^{r/2} \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1} ds \leq
+$$
+
+Pareil pour le projecteur de Leray(homogeneité 0): 
+$$
+\leq \left\|\vueps\right\|_{\LILD}\int_0^t  (\varepsilon (t-s))^{-N/6 - r/6 }  \left\| \JCC_{\bfY}\left(\left[\tilde\PP\JCC^{r/2} \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right)\right\|_{L^1} ds \leq
+$$
+$$
+\leq \left\|\vueps\right\|_{\LILD}\int_0^t  (\varepsilon (t-s))^{-N/6 - r/6 - 2/6}  \left\|\left[\JCC_{\bfY}\tilde\PP\JCC^{r/2} \mfg_{1}\right]((\varepsilon (t-s))^{-1/6}\cdot)\right\|_{L^1} ds \leq
+$$
+Maintenant par homogeneité d'integrale \eqref{eq:homosob}:
+$$
+\leq \left\|\vueps\right\|_{\LILD}\int_0^t  (\varepsilon (t-s))^{ - r/6 - 2/6}  \left\|\left[\JCC_{\bfY}\tilde\PP\JCC^{r/2} \mfg_{1}\right]\right\|_{L^1} ds = 
+$$
+
+La fonction $\mfg_{1}$ etant dans $S(\GG)$, alors $\JCC_{\bfY}\tilde\PP\JCC^{r/2} \mfg_{1} \in S(\GG)$, donc 
+$$
+ \left\|\left[\JCC_{\bfY}\tilde\PP\JCC^{r/2} \mfg_{1}\right]\right\|_{L^1} \leq C
+$$
+
+nous obtenons alors: 
+
+$$
+\left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{\HD^r} \leq C \left\|\vueps\right\|_{\LILD} \int_0^t  (\varepsilon (t-s))^{ - (r + 2)/6} ds
+$$
+
+$$
+\leq C \|\vueps\|_{\LILD} \frac{6}{4-r}\,\varepsilon^{-\frac{r+2}{6}}\, t^{\frac{4-r}{6}}
+$$
+
+Donc 
+$$
+\left\|\int_0^t \PP(\JCC\vueps) * \mfg_{\varepsilon (t-s)}\right\|_{L^{\infty}([0, T]\HD^r)} \leq C \frac{6}{4-r}\,\varepsilon^{-\frac{r+2}{6}}\, T^{\frac{4-r}{6}}\|\vueps\|_{\LILD}
+$$
+
+donc pour $r<4$ la norme est bornée. 
+
+\subsubsection{Terme non-lineaire}
+
+
+
+\subsection{Inégalité d'énergie}
+
+Nous avons obtenu l'existence des solutions \mild $\vueps$ dans l'éspace $\LILD \cap \LDHD$. Maintenant on va chercher de prolonger ces solutions au temps infini. Pour ça on va établir l'inégalité d'énergie de l'équation: 
+dans l'éspace on obtient 
+
+$$
+    \int_\GG(\partial_t \vueps)\cdot \vueps = \int_\GG ( \varepsilon\JCC^3 \vueps - \PP(\JCC\vueps) - \PP((\varphi_\varepsilon * \vueps)\cdot\vn\vueps)) \cdot \vueps = 
+$$
+
+$$
+ \int_\GG  (\varepsilon\JCC^3 \vueps)\cdot \vueps - \PP(\JCC\vu)\cdot \vueps - \PP((\varphi_\varepsilon * \vu)\cdot\vn\vu) \cdot \vueps \cdot \vueps = 
+$$
+Le terme non-lineaire disparait grâce au lemme  \ref{lem:nonlin}.
+Par les propriétés du projecteur de Leray, nottament par le fait qu'il est autoadjoint.
+$$
+    = -\varepsilon \int_\GG (\JCC^3 \vueps) \cdot \vueps - \int_\GG \JCC\vueps \cdot \PP(\vueps) = 
+$$
+Par le fait que si $\divX \vueps = 0 \Rightarrow \PP(\vueps) = \vueps$
+
+$$
+= \varepsilon \int_\GG (\JCC^3 \vueps) \cdot \vueps - \int_\GG \JCC\vueps \cdot \vueps  = 
+$$
+
+Alors nous obtenons
+
+$$
+\int_\GG|\partial_t \vueps|^2 = \varepsilon \int_\GG (\JCC^3 \vueps) \cdot \vueps - \int_\GG \JCC\vueps \cdot \vueps  
+$$

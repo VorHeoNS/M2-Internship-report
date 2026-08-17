@@ -1,2 +1,573 @@
-\section{Groupes de Lie stratifiés}
-\subsection{Groupes de Lie homogènes}
+Dans ce rapport de stage, nous étudierons les solutions des équations de Navier-Stokes sur les groupes de Lie stratifiés.
+
+\chapter{Groupes de Lie stratifiés}
+\section{Groupes de Lie homogènes et stratifiés}
+Nous devons d'abord définir l'espace sur lequel nous allons travailler.
+
+\begin{definition}
+Un groupe de Lie est une variété lisse munie d'une structure de groupe telle que l'opération de groupe est compatible avec la structure de variété, c'est-à-dire que l'application
+$
+\cdot : G \times G \rightarrow G
+$
+est de classe $C^\infty$.
+\end{definition}
+
+
+Ces groupes ne sont pas forcément abéliens, l'example classique: groupe de Heisenberg. Nous nous placons alors dans un cadre non-commutatif et il faudra prendre en compte l'invariance à gauche (ou à droite) des objets  étudiés.
+
+
+\begin{definition}
+    Un groupe homogène est la donnée de $\RR^n$ munie d'une structure de groupe de Lie et d'une famille des dilatations. 
+
+    La dilatation est  une donnée des entiers $\{ a_i \}_{1 \leq i \leq n}$ et en posant pour $\alpha > 0$
+\funcdef{\delta_\alpha}{\mathbb{R}^3}{\mathbb{R}^3}{\delta_\alpha[x] = (\alpha^{a_1} x_1, \alpha^{a_2} x_2, \dots, \alpha^{a_n} x_n)}
+
+avec les deux propriétés suivantes:
+$$
+\delta_\alpha[x \cdot y] = \delta_\alpha[x] \cdot \delta_\alpha[y]
+\qquad
+\delta_\alpha[\delta_\beta[x]] = \delta_{\alpha\beta}[x]
+$$
+\end{definition}
+
+Par la suite nous noterons la dilatation $\alpha x$ au lieu de $\delta_\alpha[x]$ pour $\alpha$ réel positif.
+
+La dimension homogène par rapport à la dilatation $\delta_\alpha$ est la somme des exposants de la dilatation:
+
+$$
+N = \sum_{i = 1}^n a_i
+$$
+
+\begin{definition}
+    Une fonction sur $\GG \backslash \{ 0 \}$ est homogène de degré $\lambda \in \RR$ par rapport $\delta_\alpha$ si elle verifie $f(\delta_\alpha[x]) = \alpha^\lambda f(x),\quad \forall \alpha > 0.$ 
+\end{definition}
+
+Nous pouvons munir le groupe de Lie homogène $\GG$ de la norme, notée $|\cdot|$ avec des propriétés suivantes. 
+
+\begin{enumerate}
+    \item Pour $x \in \GG$ on a $|x|\geq 0$ et $|x|=0$ si et seulement si $x=0$
+    \item $|x| = |x^{-1}|, \qquad x \in \GG $
+    \item $|x\cdot y| = |x| + |y|, \qquad x, y \in \GG$
+    \item $|\alpha x| = \alpha|x|, \qquad x\in \GG, \alpha>0$
+\end{enumerate}
+Avec cette norme nous pouvons induire la distance avec:
+$$
+d(x, y) = | y^{-1} \cdot x |
+\quad
+\text{ou}
+\quad
+d(x, y) = |  x \cdot y^{-1} |
+$$
+Avec les propriétés classiques de la distance.
+
+Avec cette distance, nous pouvons introduire les boules dans le groupe de Lie:
+$$
+B(x, r) = \left\{y \in \GG \ \vert \ d(x, y) \leq r \right\}
+$$
+
+La propriété importante des groupes de Lie homogènes est le fait que la mesure de Lebesgue est bi-invariante coincide avec la mesure de Haar. De plus le groupe $\GG$ est unimodulaire.
+
+\begin{definition}
+    Le groupe de Lie est dit unimodulaire si sa mesure de Haar invariante à gauche corresponde à celle invariante à droite.
+\end{definition}
+
+Pour tout ensemble $E \in \GG$ nous noterons $|E|$ sa mesure, et alors, par la propriété d'homogeneité nous avons:
+
+$$
+|B(0, r)| = r^N|B(0, 1)|
+$$
+
+
+Alors on peut construire les espace de Lebesgue $L^p(\GG)$ avec la norme 
+
+$$\|f\|_{\Lp} = \left( \int_\GG |f(x)|^p dx \right)^{\frac{1}{p}},\ 1 \leq p < \infty \qquad \quad \|f\|_{L^\infty}= \supess_{x\in\GG} |f(x)|$$
+
+On possède de l'invariance à gauche et à droite:
+$$\| f(x\cdot z) \|_{\Lp}  =  \| f(z \cdot x)\|_{\Lp} = \| f(x^{-1})\|_{\Lp} = \|f\|_{\Lp}  $$ 
+
+De plus, ces espaces sont bien homogènes de degré $-\frac{N}{p}$, par rapport à la famille des dilatations, c'est à dire:
+
+\begin{equation}\label{eq:homo}
+    \left\| f(\delta_\alpha[\cdot]) \right\|_\Lp = \alpha^{-\frac{N}{p}}\left\| f \right\|_\Lp
+\end{equation}
+
+\section{Convolution}
+
+Avec l'existence de mesure de Lebesgue on peut définir la convolution de manière suivante:
+
+\begin{definition} 
+    $$
+    f*g(x) = \int_\GG f(y) g(y^{-1}\cdot x) =\int_\GG f(x\cdot y^{-1}) g(y) 
+    $$
+\end{definition}
+
+\begin{remark}
+$f*g \neq g * f$.
+\end{remark}
+
+Nous disposons des propriétés suivantes:
+\begin{lemma}
+        La convolution est associative:
+        $$
+        (f * g) * h = f * (g * h)
+        $$
+        
+\end{lemma}
+\begin{proof}
+    $$
+    (f*g) * h(x) = \int_\GG (f * g)(y) h(y^{-1} \cdot x) dy =\int_\GG \int_\GG f(z) g(z^{-1}\cdot y) dz \ h(y^{-1} \cdot x) dy = 
+    $$
+    $$
+    = \int_\GG \int_\GG f(z) g(z^{-1}\cdot y) h(y^{-1} \cdot x) dz \ dy
+    $$
+    Ici on fait le changement de variable $y = z \cdot t, \ t = z^{-1} \cdot y$ et par le fait que la mesure de Lebesgue est la mesure de Haar pour le groupes de Lie homogènes on a $dy = dt$.
+
+    $$
+    = \int_\GG \int_\GG f(z) g(t) h((z\cdot t)^{-1} \cdot x) dt \ dy  
+    = \int_\GG \int_\GG f(z) g(t) h(t^{-1} \cdot z^{-1} \cdot x) dt \ dy =
+    $$
+    $$
+    = \int_\GG f(z) [g * h](z^{-1} \cdot x) dz = f * (g * h)(x) 
+    $$
+\end{proof}
+
+
+\begin{lemma}
+    Pour la fonction f on pose $f^{\vee}(x) = f(x^{-1})$
+
+    $$
+    \int_\GG (\varphi * f)\cdot \psi = \int_\GG \varphi \cdot ( \psi * f^{\vee}) 
+    $$
+\end{lemma}
+
+\begin{proof}
+    $$\int_\GG (\varphi * f)(x)\cdot \psi(x) dx = \int_\GG \int_\GG\varphi(y) f(x \cdot y^{-1}) dy \psi(x) dx = \int_\GG \int_\GG\varphi(y) f(x \cdot y^{-1}) \psi(x) dydx = $$
+    $$
+    = \int_\GG \int_\GG\varphi(y) \psi(x) f(y \cdot x^{-1})  dxdy = \int_\GG \varphi(y) (\psi * f) (y) dy 
+    $$
+\end{proof}
+
+\begin{lemma}
+    Si on pose $g^\vee (x) = g(x^{-1})$ on a:
+    $$
+        f * g = (g^\vee * f^\vee)^\vee
+    $$
+\end{lemma}
+
+\begin{proof}
+    $$
+    (f * g) (x) = \int_\GG f(y) g( y^{-1} \cdot x) dy = \int_\GG f^\vee(y^{-1}) g^\vee( x^{-1} \cdot y) dy = 
+    $$
+    On fait le changement de variable $t = y^{-1}, \quad dt = dy$ 
+    $$
+     \int_\GG f^\vee(t) g^\vee( x^{-1} \cdot t^{-1}) dt = (g^\vee * f^\vee)(x^{-1})
+    $$
+\end{proof}
+
+Nous disposons également de l'inégalité de Young:
+
+\begin{lemma}
+    Soient $1 \leq p, q, r \leq \infty$ tels que $1 + \frac{1}{r} = \frac{1}{p} + \frac{1}{q}$. Si $f \in L^p(\GG)$ et $g \in L^q(\GG)$ alors $f*g \in L^r$ et on a l'inégalité
+    $$\| f * g \|_r \leq  \| f  \|_p \| g \|_q$$
+\end{lemma}
+
+Le lecteur peut retrouver la preuve dans \cite{folland1982hardy}, p. 16, prop 1.18. 
+
+
+Nous allons d'abord considérer les espaces moins abstraits.
+
+\begin{definition}[Groupe de Lie stratifié]
+Une algèbre de Lie stratifiée est une algèbre de Lie qui admet la somme directe
+\[
+\mfg=\bigoplus_{i=1}^{k}V_i
+\]
+telle que
+\[
+[V_1,V_i]=V_{i+1}, \qquad 1\leq i<k,
+\]
+et
+\[
+[V_i,V_j]=\{0\}, \qquad 1<i<j<k.
+\]
+\end{definition}
+
+\section{Champs vectoriels invariants à gauche et à droite}
+
+Soit $X_j$ sont les champs de vecteurs invariants à gauche qui co ïncident avec avec $\frac{\partial}{\partial x_j}$ à l'origine, on peut verifier que que la famille forme une base de $\mfg$ de l'algèbre de Lie. 
+
+On verifie alors que l'expression 
+
+$$
+(X_j f)(x) = \left. \frac{\partial f(x \cdot y)}{\partial y_j}\right\vert_{y=0} = \frac{\partial f}{\partial x_j} + \sum_{j < k} q_j^k (x)\frac{\partial f}{\partial x_k} 
+$$
+
+où $q_j^k(x)$ est un polynôme homogène de degré $a_k - a_j$. 
+
+Pareil on définit les champs vectoriels invariants à droite 
+
+$$
+(Y_j f)(x) = \left. \frac{\partial f(y \cdot x)}{\partial y_j}\right\vert_{y=0}
+$$
+
+
+Pour multi-indice $I = (i_1, \dots, i_n) \in \NN^n$ on definit 
+
+$$X^I = X_1^{i_1} \dots X_n^{i_n}, \qquad  Y^I = Y_1^{i_1} \dots Y_n^{i_n}$$
+
+
+et on possède des identités suivants: 
+
+\begin{equation}
+    \int_\GG \varphi(x) (X^I \psi)(x) dx = (-1)^{|I|} \int_\GG (X^I \varphi)(x) \psi(x) dx  
+\end{equation}
+
+\begin{equation}
+    \int_\GG \varphi(x) (Y^I \psi)(x) dx = (-1)^{|I|}\int_\GG (Y^I \varphi)(x) \psi(x) dx  
+\end{equation}
+
+\begin{align}\label{eq:convprops}
+    X^I (f * g) = f * (X^I g) \\
+    Y^I (f * g) = (Y^I f) * g \\
+    (X^I f) * g = f * (Y^I g)
+\end{align}
+
+Le lecteur peut retrouver la demonstration de ces égalités dans \cite{folland1982hardy}.
+
+Nous avons aussi la propriété d'homogèneité:
+
+\begin{equation}\label{eq:homo}
+    X_j (f(\delta_\alpha[x])) = \alpha^{a_j} (X_jf)(\delta_\alpha[x])
+\end{equation}
+
+On va noter la $|I| = i_1 + \dots + i_n$ l'ordre de derivation et $d(i) = a_1 i_1 + \dots + a_n i_n$
+
+\section{Classe de Schwartz sur les  groupes de Lie stratifiés}
+
+La classe de Schwartz se définit de façon suuivante:
+
+$$
+S(\GG) = \left\{ \phi \in C^{\infty}(\GG)\ \ \  P(x) X^{I}\phi \text{ est borné sur }\GG \ \forall P \text{ polynome et } \forall I \text{ multiindice}   \right\}
+$$
+\begin{remark}
+    On peut remplacer $X^I$ par  $Y^I$ ou leur combinaison. 
+\end{remark}
+
+
+\section{Famille d'Hörmander}
+Nous nous plaçons sur un groupe de Lie stratifié $\GG$ de dimension topologique $n$ et de dimension homogène N. 
+
+On va choisir la famille des vecteurs $\mathbf{X} = (X_1, \dots, X_k)$. On dit que cette famille satisfait la condition de Hörmander si $Lie(\mathbf{X}) = \mfg$. Dans la suite nous allons l'appeler simplement la famille d'Hörmander.
+
+\begin{remark}
+    Pour la famille d'Hörmander nous pouvons toujours choisir la famille de telle façon que $a_j = 1$.
+\end{remark}
+
+A partir de cette famille on peut définir les operateurs diferentiels standards pour les fonctions $f : \GG \rightarrow \RR$ et $\vg : \GG \rightarrow \RR^k$ où $k=\#\bfX$ est le nombre des vecteurs dans la famille choise:
+\begin{enumerate}
+    \item Le gradient:
+    $$
+    \vnX f = \left( \begin{array}{c}
+        X_1 (f) \\
+        \vdots \\
+        X_k (f)
+    \end{array} \right)
+    $$
+    \item Le sous-Laplacien:
+    $$
+        \JCC f = - \sum_{i=0}^k X_i^2 (f)
+    $$
+    \item La divergence:
+    $$
+    \divX (\vg) = \sum_{i=0}^k X_i (g_i)
+    $$
+\end{enumerate}
+
+L'operateur de gradient est invariant par translations à gauche et homogène de degré 1: 
+$$
+\vnX [f(\alpha x)] = \alpha \vnX [f](\alpha x)
+$$ 
+
+Les propriétés classiques de sous-Laplacien sont:
+\begin{theorem}
+    Soit $\bfX = (X_1, \dots, X_k)$ la famille d'Hörmander. Alors l'operateur $-\JCC$ est  hypoelliptique. 
+\end{theorem}
+
+La demonstration de ce théorème est classique. 
+
+\begin{prop}{Propriétés de $\JCC$}
+    \begin{enumerate}
+        \item $\JCC$ est invariant par translation à gauche:
+        $$\JCC[f(z\cdot x)] = \JCC[f](z\cdot x)$$
+        \item Le Laplacien $\JCC$ est homogène de degré 2 par rapport aux dilatations du $\GG$:
+        $$\JCC[f(\delta_\alpha (x))] = \alpha^2 [\JCC f](\alpha x)  $$
+        \item $\JCC$ est autoadjoint: pour $f, g \in C^\infty_0(\GG)$ nous avons 
+        $$\int_\GG f \JCC (g) dx= \int_\GG \JCC (f) g dx $$
+        \item J est accretif: 
+        $$\int_\GG \JCC (f) f dx \geq 0 \quad \forall f \in L^2(\GG)$$
+    \end{enumerate}
+\end{prop}
+
+\section{Noyau de la chaleur sur les groupes de Lie stratifiés}
+
+Une partie importante de ce travail est d'étudier les propriétés de solution de l'equation de la chaleur 
+
+\begin{equation}\label{eq:chaleur}
+    \begin{cases}
+    \left( \partial_t + \JCC \right) u(t, x ) = 0 \\
+    u(x,0) = f(x)
+    \end{cases}
+\end{equation}
+
+Et à partir de cet opérateur on définit le semigroupe de la chaleur: 
+
+
+\begin{prop}{Varopoulous \cite{varopoulos1992analysis}}\label{prop:lapprops}
+
+    \begin{enumerate}
+        \item Le Laplacien $\JCC$ est le generateur infinitesimal de semigroupe $H_t$
+        \item $H_t$ est un operateur auto-adjoint de contraction sur $L^p$, $1\leq p \leq \infty$
+        \item $\| H_t (f) - f\|_p \rightarrow 0, \quad t \rightarrow 0$ pour $f \in L^p, \quad 1\leq p < \infty$ 
+        \item $H_t (\JCC(f)) = \JCC (H_t(f))$
+        \item Si $f \geq 0$ alors $H_t(f) \geq 0$
+        \item Si $f \in L^p(\GG), \ 1 \leq p \leq \infty$ alors la fonction 
+        $$u(x,t) = H_t (f)(x) \in C^\infty(\GG \times \RR^+)$$
+        verifie l'équation de la chaleur \eqref{eq:chaleur}
+    \end{enumerate}
+\end{prop}
+
+Au semigroupe $H_t$ on peut identifier la fonction $h(t, x)$ avec l'action:
+
+$$H_t(f) = f * h_t$$
+
+avec les propriétés suivantes:
+
+\begin{theorem}[Folland \cite{folland1982hardy}]\label{thm:htprops}
+     Il existe une fonction de classe $C^\infty$, $h$ définie sur $(0, \infty)\times \GG$ avec les propriétés suivantes: 
+
+     \begin{enumerate}
+         \item $(\partial_t + \JCC)h(t, \cdot) = 0$
+         \item $h(t, x) \geq 0$, $h(t, x) = h(t, x^{-1})$ et $\int_\GG h(t, x) dx = 1$
+         \item $h(t, \cdot) * h(s, \cdot) = h(t+s, \cdot) \quad \forall t, s > 0$
+         \item $h(\alpha^2 t, \delta_\alpha(x)) = \alpha^{-N} h(t, x)$
+     \end{enumerate}
+\end{theorem}
+\begin{remark}
+    A partir d'ici on va introduire la notation standard 
+    $$h_t(x) = h(t, x)$$
+\end{remark}
+
+Les autres résultats utils pour nous:
+
+\begin{lemma}
+    Soit $I = (i_1, \dots, i_n)$ la multi-indice. Alors: 
+    \begin{enumerate}
+        \item On peut prolonger la fonction $h_t(x) = 0, t < 0$ alors $h_t(x)$ est localement integrable et elle est la solution de $(\partial_t + \JCC)h_t(x) = \delta_0$ où $\delta_0$ est la masse de Dirac.
+        \item $x \mapsto h_t(x)$ est de classe de Schwartz dans $\GG$.
+        \item On a
+        $$
+        h_t(x) \leq C t^{-\frac{N}{2}} e^{-\frac{|x|^2}{ct}}
+        $$
+        \item On a
+        $$
+        \int_\GG e^{-\frac{|x|^2}{ct}} = C t^{\frac{N}{2}}
+        $$
+        \item On a
+        $$
+        |X^I h_t(x)|\leq C t^{- \frac{N + d(I)}{2}} e^{-\frac{|x|^2}{ct}}
+        $$
+    \end{enumerate} 
+\end{lemma}
+
+Maintenant on peut obtenir l'estimation de norme:
+
+\begin{theorem}
+    Soit $1 \leq p \leq \infty$ et $p'$ tel que $\frac{1}{p} + \frac{1}{p'} = 1$. Pour tout multi-indice $I \in \NN^n$, il existe une constante $C > 0$ telle que l'on ait: 
+    \begin{equation}\label{eq:estht}
+        \left\|  X^I h_t \right\|_p \leq C  t^{-\left( \frac{N}{2p'} + \frac{d(I)}{2} \right)} \qquad t > 0
+    \end{equation}
+\end{theorem}
+
+La preuve se trouve dans \cite{varopoulos1992analysis}.
+
+\section{Puissances fractionnaires du Laplacien}
+
+On va redéfinir les notions basiques de la théorie des opérateurs fractionnaires pour le cas de groupe de Lie stratifié.  
+
+
+Dans ce cas on peut définir les puissances fractionnaires de Laplacien de manière suivante:
+
+\begin{definition}
+    Soient $s > 0$ et k le plus petit entier plus grand que s, on peut définir l'operateur $\JCC^s$ par 
+    \begin{itemize}
+        \item 
+        $$
+        \JCC^s (f)= \frac{1}{\Gamma(k - s)} \int_0^\infty t^{k-s-1}\JCC^k H_t (f) dt 
+        $$
+        \item
+        $$
+            \JCC^{-s} (f) = \frac{1}{\Gamma(s)} \int_0^\infty t^{s-1} H_t (f) dt 
+        $$
+    \end{itemize}
+\end{definition}
+
+Avant de commencer on doit montrer l'inégalité utile pour nos estimations de noyau de la chaleur 
+
+\begin{theorem}
+    Soit $1 \leq p \leq \infty$ et $p'$ tel que $\frac{1}{p} + \frac{1}{p'} = 1$. Pour tout $\alpha \in \NN$ et multi-indice $I \in \NN^n$, il existe une constante $C > 0$ telle que l'on ait: 
+    \begin{equation}\label{eq:esthtfrac}
+        \left\|  J^s h_t \right\|_p \leq C  t^{-\left( \frac{N}{2p'} + s \right)} \qquad t > 0
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    $$
+    \left\|\JCC^s h_t \right\|_p = \left\| \frac{1}{\Gamma(k - s)} \int_0^\infty u^{k-s-1}\JCC^k H_u h_t du \right\|_p \leq C  \left\|  \int_0^\infty u^{k-s-1}\JCC^k H_u h_t du \right\|_p
+    $$
+
+    $$
+    \leq C \int_0^\infty\left\| u^{k-s-1}\JCC^k H_u h_t  \right\|_p du \leq
+    C \int_0^\infty u^{k-s-1} \left\| \JCC^k (h_t * h_u)  \right\|_p du = 
+    $$
+
+    $$
+    \leq C\int_0^\infty u^{k-s-1} \left\| \JCC^k h_{u+t}  \right\|_p du \leq \comment{par \eqref{eq:estht}, d(I) = 2k} \leq 
+    C \int_0^\infty u^{k-s-1} (t + u)^{{-\left( \frac{N}{2p'} + k \right)}} du.
+    $$
+    On fait le changement de variable $u = tx$
+    $tdx=du$
+    $$
+        =   C \int_0^\infty (tx)^{k-s-1} (t + tx)^{{-\left( \frac{N}{2p'} + k \right)}} tdx = C t^{k-s-1}t^{-\left( \frac{N}{2p'} + k \right)} t  \int_0^\infty x^{k-s-1} (1 + x)^{{-\left( \frac{N}{2p'} + k \right)}} dx
+    $$
+
+    La formule d'integral se reconnait comme la fonctin beta, qui est justement une constante des paramètres $s, N, p$ 
+    $$
+     \leq C  t^{-\left( \frac{N}{2p'} + s \right)}
+    $$
+\end{proof}
+
+\begin{lemma}
+    $$
+    (\JCC^{-s}f(\alpha x)) = \alpha^{-2s} (\JCC^{-s}f)(\alpha x) 
+    $$
+\end{lemma}
+\begin{proof}
+    $$
+    \JCC^{-s}f(\alpha x)  = \frac{1}{\Gamma(s)} \int_0^\infty t^{s-1} ( f(\alpha\cdot) * h_t )(x)dt 
+ = \frac{1}{\Gamma(s)} \int_0^\infty \int_\GG t^{s-1}  f(\alpha y) h_t(y^{-1}\cdot x) dy dt = 
+$$
+On fait le changement de variable $z = \alpha y, \quad dz = \alpha^N dy$ où N est la dimension homogène.
+$$
+= \frac{1}{\Gamma(s)} \int_0^\infty \int_\GG t^{s-1}  f(z) h_t\left(\left(\frac{1}{\alpha}z\right)^{-1}\cdot x\right) \alpha^{-N}dz dt = \frac{1}{\Gamma(s)} \int_0^\infty \int_\GG t^{s-1}  f(z) h_t\left(\frac{1}{\alpha}\left(z\right)^{-1}\cdot x\right) \alpha^{-N} dz dt = 
+$$
+$$
+=  \frac{1}{\Gamma(s)} \int_0^\infty \int_\GG t^{s-1}  f(z) h_t\left(\frac{1}{\alpha}(z^{-1}\cdot (\alpha x))\right)\alpha^{-N} dz dt 
+$$
+Par \ref{thm:htprops}(4) on a
+$$
+=  \frac{1}{\Gamma(s)} \int_0^\infty \int_\GG t^{s-1}  f(z) \alpha^N h_{\alpha^2 t}\left(z^{-1}\cdot (\alpha x)\right)\alpha^{-N} dz dt =  \frac{1}{\Gamma(s)} \int_0^\infty t^{s-1} ( f * h_{\alpha^2 t} ) (\alpha x) dt 
+$$
+Par le changement de variable $r = \alpha^2 t, \quad dr = \alpha^2 t$ nous obtenons bien 
+$$
+= \frac{1}{\Gamma(s)} \int_0^\infty (\alpha^{-2}r)^{s-1} ( f * h_{r} ) (\alpha x) \alpha^{-2} dr  = r^{-2s}(\JCC^{-s}f)(\alpha x)
+$$
+\end{proof}
+Une des propriétés importantes est le passage par rapport à la convolution:
+\begin{lemma}\label{lem:commut}
+    Pour la fonction $f$ et le noyau de la chaleur $h_t,\ t\geq 0$ nous avons les propriétés suivantes:
+    \begin{enumerate}
+        \item $$
+        \JCC (f * h_t) = f * \JCC(h_t) = \JCC (f) * h_t  
+        $$
+        \item   
+        $$\JCC^{s} (f * h_t) = f * \JCC^{s}(h_t) = \JCC^{s/2} (f) * h_t  
+        $$
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    L'égalité $\JCC (f * h_t) = f * \JCC(h_t)$ est vrai grace aux \eqref{eq:convprops}. 
+
+    Comme convolution avec $h_t$ est l'opérateur lineaire, qui est semigroupe de l'equation de la chaleur, donc par la proposition \ref{prop:lapprops}, on a bien le fait que $\JCC H_t (f)= H_t(\JCC f)$.
+
+    Pour l'opérateur fractionnaire nous avons 
+    $$\JCC^s (f * h_r)= \frac{1}{\Gamma(k - s)} \int_0^\infty t^{k-s-1}\JCC^k H_t (f*h_r) dt = \frac{1}{\Gamma(k - s)} \int_0^\infty t^{k-s-1}\JCC^k (f*h_r*h_t)=$$
+    $$
+    =\frac{1}{\Gamma(k - s)} \int_0^\infty t^{k-s-1}(\JCC^k (f*h_r)*h_t) = \frac{1}{\Gamma(k - s)} \int_0^\infty t^{k-s-1}(f*(\JCC^k h_r)*h_t) = 
+    $$
+
+    $$
+     \frac{1}{\Gamma(k - s)} f*\left(\int_0^\infty t^{k-s-1}((\JCC^k h_r)*h_t) \right) =f * \JCC^s (h_r)
+    $$
+    Pour la dernière égalité la preuve revient à \cite{Chamorro2006} p.57 prop 2.3.1(c). Nous savons que $\JCC^s H_t(f) = H_t(\JCC f)$ qui est pareil que dire $\JCC^{s} (f * h_t) = \JCC^{s/2} (f) * h_t$
+
+
+\end{proof}
+
+L'operateur très important pour nous est la puissance (-1) du laplacien, donc on va se concentrer sur ses propriétés. 
+Dans le cas euclidean nous pouvons aussi definir l'operateur $\JCC^{-1}$ comme le multiplicateur de Fourier $\widehat{\JCC^{-1}f} = \frac{1}{|\xi|^2}\hat{f}$, mais dans notre cas nous ne disposons pas de Fourier, donc on va redefinir cet operateur comme suit:
+
+\begin{equation}
+    \JCC^{-1}f = \int_0^\infty H_t (f) dt
+\end{equation}
+où $H_t$ est le semigroupe de la chaleur, associé à la famille $\bfX$.
+\begin{lemma}\label{lem:lapx}
+    L'operateur $\JCC^{-1}$ est autoadjoint. 
+\end{lemma}
+\begin{proof}
+    $$
+        \int_\GG (\JCC^{-1} f)(x) g(x) dx =  \int_\GG \int_0^\infty \int_\GG  f(y) h_t(y^{-1} \cdot x) dydt\ g(x) dx = \comment{Théorème de Fubini} = $$
+        $$
+        \int_\GG \int_0^\infty \int_\GG  f(y) h_t(y^{-1} \cdot x) g(x) dxdtdy = \comment{homogèneité de $h_t$: $h_t(x) = h_t(x^{-1})$}  = $$
+        $$
+        \int_\GG \int_0^\infty \int_\GG  f(y)  g(x) h_t(x^{-1}\cdot y) dxdtdy =  \comment{Théorème de Fubini} = $$
+        $$
+        \int_\GG  f(y) \left(\int_0^\infty H_t g\right) = \int_\GG f(y) (\JCC^{-1} g)(y) dy
+    $$
+\end{proof}
+
+L'autre propriété importante est passage du sous-laplacien à la puissance negative dans la convolution.
+
+\begin{lemma}\label{lem:jjcconv}
+    Pour L'operateur $\JCC^{-1}$ on a l'egalité
+    $$
+    \JCC^{-1} (f * g)=  f *\JCC^{-1}(g) 
+    $$
+\end{lemma}
+\begin{proof}
+    $$
+    \JCC^{-1} (f * g) = \int_0^\infty H_t (f * g)dt = \int_0^\infty (f * g) * h_t dt = \int_0^\infty f *(g * h_t) dt = f * \left(\int_0^\infty (g * h_t) dt\right) = f *\JCC^{-1}(g) 
+    $$
+\end{proof}
+
+
+\section{Espaces de Sobolev}
+
+\begin{definition}
+    Pour $1 \leq p \leq \infty$ et $s > 0$, l'espace de Sobolev $W^{s, p}$ est l'espace des fonctions de $f \in L^p$ telles que la norme:
+    $$
+    \left\|f\right\|_{W^{s, p}} = \| f \|_p + \left\|\JCC^{s/2} f\right\|_p
+    $$ 
+
+    soit finie.
+\end{definition}
+
+Pour la version homogène nous avons la norme
+
+$$
+    \left\|f\right\|_{\dot{W}^{s, p}} = \left\|\JCC^{s/2} f\right\|_p
+$$ 
+
+Dans le cas où l'exposant $s$ est entier positif, nous pouvons adopter la definition classique pour $I = (i_1, \dots, i_k)$:
+
+
+$$
+    \left\|f\right\|_{W^{s, p}} = \sum_{|I|\leq s}\left\| X^I f\right\|_p
+$$ 
+
+Nous disposons de l'homogeneité suivante:
+
+\begin{equation}\label{eq:homosob}
+    \left\| f(\delta_\alpha[\cdot]) \right\|_{\dot{W}^{s, p}} = \alpha^{s-\frac{N}{p}}\left\| f \right\|_{\dot{W}^{s, p}}
+\end{equation}
+
+\begin{prop}
+    Pour $\alpha > 0$, l'operateur $\JCC^{\alpha/2}$ realise un isomorphisme entre les espaces $\dot{W}^{s, p}$ et $\dot{W}^{s-\alpha, p}$.
+\end{prop}
