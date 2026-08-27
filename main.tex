@@ -4,16 +4,17 @@
 \usepackage{amsfonts}
 \usepackage{hyperref}
 \usepackage{amssymb}
+\usepackage{mathtools}
 \usepackage{amsthm}
 \usepackage[
 backend=biber,
-sorting=ynt
+sorting=nyt
 ]{biblatex}
 \usepackage{parskip}
 \usepackage[T2A]{fontenc} 
 \usepackage[utf8]{inputenc} 
 \usepackage[english, russian, french]{babel}
-\usepackage[a4paper, total={6in, 8in}]{geometry}
+\usepackage[a4paper, total={6in, 10in}]{geometry}
 
 
 \addbibresource{bibliography.bib}
@@ -83,10 +84,10 @@ sorting=ynt
 \def\Lp{{L^{p}}}
 
 \def\HD{\dot{H}}
-\def\LILD{L^\infty([0, T], L^2(\GG))}
-\def\LDHD{L^2([0, T], \dot{H}^1(\GG))}
-\def\LIHS{L^\infty([0, T], \dot{H}^s(\GG))}
-\def\LIHR{L^\infty([0, T], \dot{H}^r(\GG))}
+\def\LILD{L^\infty([0, T[, L^2(\GG))}
+\def\LDHD{L^2([0, T[, \dot{H}^1(\GG))}
+\def\LIHS{L^\infty([0, T[, \dot{H}^s(\GG))}
+\def\LIHR{L^\infty([0, T[, \dot{H}^r(\GG))}
 
 \newcommand{\comment}[1]{\left\langle \text{#1}\right\rangle}
 \def\mild{\textit{mild }}
